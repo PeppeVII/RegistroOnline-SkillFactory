@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Gestione Studenti</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+
+            .container {
+                max-width: 1000px;
+                margin: 40px auto;
+                padding: 20px;
+            }
+
+            .card {
+                background: #fff;
+                border-radius: 18px;
+                padding: 25px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+
+            th, td {
+                padding: 12px;
+                border-bottom: 1px solid #eee;
+            }
+
+            th {
+                background: #f5f7ff;
+                font-weight: 700;
+            }
+
+            tr:hover td {
+                background-color: #f9fbff;
+            }
+
+            .btn-add {
+                display: inline-block;
+                background: #0066ff;
+                padding: 10px 16px;
+                color: #fff;
+                border-radius: 10px;
+                text-decoration: none;
+                font-weight: 600;
+                margin-bottom: 15px;
+            }
+
+            .btn-edit {
+                background: #ffaa00;
+                padding: 6px 12px;
+                border-radius: 8px;
+                color: #000;
+                text-decoration: none;
+                font-size: 0.9rem;
+                font-weight: 600;
+            }
+
+            .btn-delete {
+                background: #ff4444;
+                padding: 6px 12px;
+                border-radius: 8px;
+                color: white;
+                text-decoration: none;
+                font-size: 0.9rem;
+                font-weight: 600;
+                margin-left: 5px;
+            }
+
+            .btn-back {
+                margin-top: 25px;
+                display: block;
+                background: #777;
+                color: white;
+                padding: 12px;
+                border-radius: 12px;
+                text-align: center;
+                text-decoration: none;
+            }
+
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="container">
+        <h1 style="text-align:center; margin-bottom:25px;">
+            Gestione Studenti
+        </h1>
+
+        <div class="card">
+
+            <!-- Bottone aggiungi studente -->
+            <a href="/professore/gestione-studenti/nuovo" class="btn-add">➕ Aggiungi Studente</a>
+
+            <!-- Tabella studenti -->
+            <table>
+                <thead>
+                <tr>
+                    <th>Matricola</th>
+                    <th>Nome</th>
+                    <th>Cognome</th>
+                    <th>Classe</th>
+                    <th>Azioni</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="studente : ${studenti}">
+                    <td th:text="${studente.matricola}"></td>
+                    <td th:text="${studente.nome}"></td>
+                    <td th:text="${studente.cognome}"></td>
+                    <td th:text="${studente.registro != null ? studente.registro.classe : 'N/A'}"></td>
+
+                    <td>
+                        <!-- Modifica -->
+                        <a th:href="@{'/professore/gestione-studenti/modifica/' + ${studente.matricola}}"
+                           class="btn-edit">✏ Modifica</a>
+
+                        <!-- Elimina -->
+                        <a th:href="@{'/professore/gestione-studenti/cancella/' + ${studente.matricola}}"
+                           onclick="return confirm('Sei sicuro di voler eliminare questo studente?');"
+                           class="btn-delete">🗑 Elimina</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <!-- Torna indietro -->
+            <a href="/professore/home" class="btn-back">⬅ Torna alla Dashboard</a>
+
+        </div>
+    </div>
+
+</section>
+
+</body>
+</html>

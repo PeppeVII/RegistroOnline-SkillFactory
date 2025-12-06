@@ -1,0 +1,121 @@
+/* Reset e base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* BODY con sfondo bianco + fulmine a tutta pagina */
+body {
+    font-family: "proxima-nova", sans-serif; 
+    overflow-x: hidden;
+    background-color: #FFFFFF;
+
+    background-image: url("https://cdn.prod.website-files.com/637e46ff6c683476b4d8faf5/65d4c34bdf139619d0f13b69_skill_factory_texture_home.svg");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 1500px auto;
+}
+
+/* Wrapper generale */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #fff;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+header .logo-header {
+    height: 50px;
+}
+
+header .project-title {
+    font-size: 1.8rem;
+    color: #000;
+}
+
+/* Hero */
+.hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+    flex:1;
+    padding: 50px 20px;
+}
+
+.section-head {
+	width:100%;
+    padding-top: 120px;
+    padding-bottom: 60px;
+    
+    min-height: 50vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+
+    background: transparent;
+}
+
+.section-head h1, .section-head h3 {
+    color: #000;
+}
+
+/* -------------------------------
+   BOTTONI GRANDI BLU
+-------------------------------- */
+.button-container {
+    margin-top: 40px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.big-button {
+    background-color: #0066FF;
+    color: white;
+    padding: 18px 40px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.25s ease-in-out;
+    box-shadow: 0 6px 16px rgba(0, 102, 255, 0.3);
+}
+
+.big-button:hover {
+    background-color: #0053d6;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 22px rgba(0, 102, 255, 0.45);
+}
+
+.big-button:active {
+    transform: scale(0.97);
+}
+
+/* Footer */
+footer {
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}

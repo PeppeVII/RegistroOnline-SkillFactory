@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Presenze Studente</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+            .container-presenze {
+                max-width: 900px;
+                margin: 40px auto;
+            }
+
+            .presenza-card {
+                background: #fff;
+                padding: 18px;
+                border-radius: 16px;
+                box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+                margin-bottom: 15px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .presente {
+                color: green;
+                font-weight: bold;
+            }
+
+            .assente {
+                color: red;
+                font-weight: bold;
+            }
+
+            .btn-conferma {
+                background: #0066ff;
+                color: white;
+                padding: 8px 12px;
+                border-radius: 10px;
+                text-decoration: none;
+                border: none;
+                cursor: pointer;
+            }
+
+            .btn-contesta {
+                background: #ff6600;
+                color: white;
+                padding: 8px 12px;
+                border-radius: 10px;
+                border: none;
+                cursor: pointer;
+            }
+
+            .errore-box {
+                background: #ffdddd;
+                border-left: 5px solid #d9534f;
+                padding: 10px;
+                margin-bottom: 20px;
+                border-radius: 8px;
+                color: #a94442;
+                font-weight: bold;
+            }
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="container-presenze">
+
+        <h1 style="text-align:center;">Presenze di 
+            <span th:text="${studente.nome + ' ' + studente.cognome}"></span>
+        </h1>
+
+        <!-- MESSAGGIO ERRORE -->
+        <div th:if="${errore}" class="errore-box" th:text="${errore}"></div>
+
+        <!-- LISTA PRESENZE -->
+        <div th:each="p : ${presenze}" class="presenza-card">
+
+            <div>
+                <p>
+                    Data:
+                    <b th:text="${p.data}"></b><br>
+                    Stato: 
+                    <span th:class="${p.presente} ? 'presente' : 'assente'"
+                          th:text="${p.presente} ? 'Presente' : 'Assente'"></span><br>
+
+                    Confermata dallo studente:
+                    <b th:text="${p.confermataDaStudente ? 'Sì' : 'No'}"></b>
+                </p>
+            </div>
+
+            <!-- BOTTONI -->
+            <div>
+                <form th:action="@{'/studente/' + ${studente.matricola} + '/presenze/conferma/' + ${p.id}}" 
+                      method="post">
+
+                    <input type="hidden" name="confermata" value="true">
+
+                    <button th:if="${!p.confermataDaStudente}"
+                            class="btn-conferma" type="submit">
+                        ✔ Conferma
+                    </button>
+                </form>
+
+                <form th:action="@{'/studente/' + ${studente.matricola} + '/presenze/conferma/' + ${p.id}}"
+                      method="post">
+
+                    <input type="hidden" name="confermata" value="false">
+
+                    <button th:if="${!p.confermataDaStudente}"
+                            class="btn-contesta" type="submit">
+                        ❌ Contesta
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <a th:href="@{'/studente/' + ${studente.matricola} + '/home'}"
+           class="btn-conferma"
+           style="display:block; text-align:center; margin-top:20px;">
+            ⬅ Torna alla Home Studente
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

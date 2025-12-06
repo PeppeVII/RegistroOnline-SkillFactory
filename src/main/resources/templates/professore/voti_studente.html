@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Voti Studente</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+
+            .container-voti {
+                max-width: 900px;
+                margin: 40px auto;
+                padding: 20px;
+            }
+
+            .card {
+                background: white;
+                padding: 25px;
+                border-radius: 18px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+
+            th, td {
+                padding: 12px;
+                border-bottom: 1px solid #eee;
+            }
+
+            th {
+                background: #f3f5ff;
+                font-weight: 700;
+            }
+
+            tr:hover td {
+                background-color: #f8faff;
+            }
+
+            .btn-add {
+                display: inline-block;
+                padding: 10px 15px;
+                background: #0066ff;
+                color: white;
+                border-radius: 12px;
+                text-decoration: none;
+                font-weight: 600;
+                margin-bottom: 12px;
+            }
+
+            .btn-modifica, .btn-elimina {
+                padding: 6px 12px;
+                color: white;
+                border-radius: 8px;
+                text-decoration: none;
+                font-size: 0.9rem;
+            }
+
+            .btn-modifica {
+                background: #ff9900;
+            }
+
+            .btn-elimina {
+                background: #ff4d4d;
+            }
+
+            .btn-back {
+                margin-top: 25px;
+                display: block;
+                background: #777;
+                color: white;
+                padding: 12px;
+                border-radius: 12px;
+                text-align: center;
+                text-decoration: none;
+            }
+
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="container-voti">
+
+        <h1 style="text-align:center; margin-bottom:20px;">
+            Voti di <span th:text="${studente.nome} + ' ' + ${studente.cognome}"></span>
+        </h1>
+
+        <div class="card">
+
+            <!-- Bottone aggiungi voto -->
+            <a class="btn-add"
+               th:href="@{'/professore/studenti/' + ${studente.matricola} + '/voti/nuovo'}">
+                ➕ Aggiungi Voto
+            </a>
+
+            <!-- Tabella voti -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Valore</th>
+                        <th>Data</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="voto : ${voti}">
+                        <td th:text="${voto.valore}"></td>
+                        <td th:text="${voto.data}"></td>
+
+                        <td style="display:flex; gap:10px;">
+
+                            <!-- Modifica voto -->
+                            <form th:action="@{'/professore/studenti/' + ${studente.matricola} +
+                                               '/voti/modifica/' + ${voto.id}}" method="post">
+                                <input type="number" name="valore" min="1" max="10"
+                                       th:value="${voto.valore}" required>
+                                <button class="btn-modifica" type="submit">Modifica</button>
+                            </form>
+
+                            <!-- Elimina voto -->
+                            <a class="btn-elimina"
+                               th:href="@{'/professore/studenti/' + ${studente.matricola} +
+                                         '/voti/cancella/' + ${voto.id}}">
+                                Elimina
+                            </a>
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Torna alla lista studenti -->
+            <a th:href="@{/professore/voti/studenti}" class="btn-back">
+                ⬅ Torna agli Studenti
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

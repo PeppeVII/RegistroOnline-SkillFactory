@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Lista Studenti</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+
+            .studenti-container {
+                max-width: 1000px;
+                margin: 40px auto;
+                padding: 20px;
+            }
+
+            .studenti-card {
+                background: #ffffff;
+                border-radius: 18px;
+                padding: 25px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            }
+
+            .form-ricerca {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            .form-ricerca input {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 10px;
+            }
+
+            .form-ricerca button {
+                padding: 10px 20px;
+                background: #0066ff;
+                border: none;
+                border-radius: 10px;
+                color: white;
+                cursor: pointer;
+                font-weight: 600;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 15px;
+            }
+
+            th, td {
+                padding: 12px;
+                border-bottom: 1px solid #eee;
+            }
+
+            th {
+                background: #f7f7ff;
+                font-weight: 700;
+            }
+
+            tr:hover td {
+                background-color: #f9fbff;
+            }
+
+            .btn-nota {
+                background: #0066ff;
+                padding: 8px 12px;
+                border-radius: 10px;
+                color: white;
+                text-decoration: none;
+                font-size: 0.9rem;
+                font-weight: 600;
+            }
+
+            .pagination {
+                margin-top: 20px;
+                display: flex;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .pagination a {
+                padding: 8px 14px;
+                border-radius: 999px;
+                background: #eef0ff;
+                text-decoration: none;
+                font-weight: 600;
+                color: #1a2d6b;
+                border: 1px solid #d1d6ff;
+            }
+
+            .btn-back {
+                margin-top: 25px;
+                display: block;
+                background: #777;
+                color: white;
+                padding: 12px;
+                border-radius: 12px;
+                text-align: center;
+                text-decoration: none;
+            }
+
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="studenti-container">
+
+        <h1 style="text-align:center; margin-bottom:20px;">
+            Lista Studenti
+        </h1>
+
+        <div class="studenti-card">
+
+            <!-- Barra ricerca -->
+            <form class="form-ricerca" method="get" action="/professore/studenti">
+                <input type="text"
+                       name="ricerca"
+                       placeholder="Cerca per nome, cognome o matricola..."
+                       th:value="${ricerca}">
+
+                <button type="submit">Cerca</button>
+            </form>
+
+            <!-- Tabella studenti -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Matricola</th>
+                        <th>Nome</th>
+                        <th>Cognome</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="studente : ${studenti.content}">
+                        <td th:text="${studente.matricola}"></td>
+                        <td th:text="${studente.nome}"></td>
+                        <td th:text="${studente.cognome}"></td>
+
+                        <td>
+                            <a th:href="@{/professore/studenti/{mat}/note(mat=${studente.matricola})}"
+   								class="btn-nota">
+                                📘 Vedi note
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Paginazione -->
+            <div class="pagination">
+
+                <a th:if="${paginaCorrente > 0}"
+                   th:href="@{/professore/studenti(page=${paginaCorrente - 1}, ricerca=${ricerca})}">
+                    ⬅️ Precedente
+                </a>
+
+                <a th:if="${paginaCorrente < studenti.totalPages - 1}"
+                   th:href="@{/professore/studenti(page=${paginaCorrente + 1}, ricerca=${ricerca})}">
+                    Successiva ➡️
+                </a>
+
+            </div>
+
+            <!-- Torna alla Dashboard -->
+            <a href="/professore/home" class="btn-back">⬅ Torna alla Dashboard</a>
+
+        </div>
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Professori</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+            .container-prof {
+                max-width: 1100px;
+                margin: 40px auto;
+            }
+
+            h1 {
+                text-align: center;
+                margin-bottom: 25px;
+                font-weight: 700;
+            }
+
+            /* Ricerca */
+            .search-bar {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            .search-bar input {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 10px;
+            }
+
+            .search-bar button {
+                background: #0066ff;
+                border: none;
+                color: white;
+                padding: 10px 20px;
+                border-radius: 10px;
+                cursor: pointer;
+                font-weight: 600;
+            }
+
+            /* Card professori */
+            .prof-card {
+                background: #ffffff;
+                border-radius: 16px;
+                padding: 20px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+                margin-bottom: 15px;
+            }
+
+            .prof-card h3 {
+                margin: 0;
+                font-size: 1.3rem;
+                font-weight: 700;
+            }
+
+            .prof-card p {
+                margin: 5px 0;
+                font-size: 1rem;
+            }
+
+            /* Paginazione */
+            .pagination {
+                margin-top: 25px;
+                display: flex;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .pagination a {
+                padding: 8px 14px;
+                background: #eef0ff;
+                color: #1a2d6b;
+                border-radius: 10px;
+                text-decoration: none;
+                font-weight: 600;
+                border: 1px solid #d1d6ff;
+            }
+
+            /* Torna alla home */
+            .btn-back {
+                display: block;
+                text-align: center;
+                margin-top: 30px;
+                background: #777;
+                color: white;
+                padding: 12px;
+                border-radius: 12px;
+                text-decoration: none;
+            }
+        </style>
+    </th:block>
+</head>
+
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="container-prof">
+
+        <h1>Professori della scuola</h1>
+
+        <!-- BARRA DI RICERCA -->
+        <form class="search-bar" method="get">
+            <input type="text" name="ricerca" placeholder="Cerca nome, cognome o materia..."
+                   th:value="${ricerca}">
+            <button type="submit">Cerca</button>
+        </form>
+
+        <!-- LISTA PROFESSORI -->
+        <div th:each="p : ${professori.content}" class="prof-card">
+
+            <h3 th:text="${p.nome} + ' ' + ${p.cognome}"></h3>
+            <p><b>Materia:</b> <span th:text="${p.materia}"></span></p>
+
+        </div>
+
+        <!-- PAGINAZIONE -->
+        <div class="pagination">
+            <a th:if="${paginaCorrente > 0}"
+               th:href="@{/studente/{id}/professori(id=${studente.matricola}, page=${paginaCorrente - 1}, ricerca=${ricerca})}">
+                ⬅️ Precedente
+            </a>
+
+            <a th:if="${paginaCorrente < professori.totalPages - 1}"
+               th:href="@{/studente/{id}/professori(id=${studente.matricola}, page=${paginaCorrente + 1}, ricerca=${ricerca})}">
+                Successiva ➡️
+            </a>
+        </div>
+
+        <!-- TORNA ALLA HOME -->
+        <a th:href="@{'/studente/' + ${studente.matricola} + '/home'}" class="btn-back">
+            ⬅ Torna alla Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

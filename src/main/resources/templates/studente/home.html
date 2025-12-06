@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Dashboard Studente</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+            .section-head {
+                padding-top: 40px !important;
+                padding-bottom: 20px !important;
+                min-height: auto !important;
+            }
+
+            .stud-card-row {
+                max-width: 1200px;
+                margin: 20px auto 40px auto;
+                padding: 10px;
+
+                display: flex;
+                justify-content: space-between;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .stud-card {
+                flex: 1 1 220px;
+                background: #ffffff;
+                border-radius: 16px;
+                padding: 18px;
+                text-decoration: none;
+                color: #000;
+                box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+                transition: 0.25s ease;
+            }
+
+            .stud-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 8px 26px rgba(0,0,0,0.12);
+            }
+
+            .stud-card .icon {
+                font-size: 2rem;
+                margin-bottom: 8px;
+            }
+
+            .stud-card h3 {
+                font-size: 1.1rem;
+                font-weight: 700;
+                margin-bottom: 6px;
+            }
+
+            .stud-card p {
+                font-size: 0.9rem;
+                color: #444;
+            }
+
+            .stud-card span.badge {
+                display: inline-block;
+                margin-top: 6px;
+                padding: 4px 10px;
+                border-radius: 999px;
+                font-size: 0.8rem;
+                background: #eef0ff;
+                color: #1a2d6b;
+                font-weight: 600;
+            }
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="section-head">
+        <h1>
+            Benvenuto,
+            <span th:text="${studente.nome} + ' ' + ${studente.cognome}">Studente</span>!
+        </h1>
+        <p>
+            Qui puoi controllare voti, compiti, note, presenze e i tuoi professori.
+        </p>
+    </div>
+
+    <div class="stud-card-row">
+
+        <!-- VOTI -->
+        <a th:href="@{'/studente/' + ${studente.matricola} + '/voti'}"
+           class="stud-card">
+            <div class="icon">⭐</div>
+            <h3>I tuoi voti</h3>
+            <p>Consulta tutti i tuoi voti e filtra per materia.</p>
+            <span class="badge" th:text="${numeroVoti} + ' voti'">0 voti</span>
+        </a>
+
+        <!-- COMPITI -->
+        <a th:href="@{'/studente/' + ${studente.matricola} + '/compiti'}"
+           class="stud-card">
+            <div class="icon">📝</div>
+            <h3>Compiti assegnati</h3>
+            <p>Vedi i compiti assegnati alla tua classe.</p>
+            <span class="badge" th:text="${numeroCompiti} + ' compiti'">0 compiti</span>
+        </a>
+
+        <!-- NOTE -->
+        <a th:href="@{'/studente/' + ${studente.matricola} + '/note'}"
+           class="stud-card">
+            <div class="icon">⚠️</div>
+            <h3>Note</h3>
+            <p>Controlla le note inserite dai professori e scrivi le tue.</p>
+            <span class="badge" th:text="${numeroNote} + ' note'">0 note</span>
+        </a>
+
+        <!-- PRESENZE -->
+        <a th:href="@{'/studente/' + ${studente.matricola} + '/presenze'}"
+           class="stud-card">
+            <div class="icon">📚</div>
+            <h3>Presenze</h3>
+            <p>Verifica e conferma le presenze segnate dai professori.</p>
+            <span class="badge" th:text="${numeroPresenze} + ' lezioni'">0 lezioni</span>
+        </a>
+
+        <!-- PROFESSORI -->
+        <a th:href="@{'/studente/' + ${studente.matricola} + '/professori'}"
+           class="stud-card">
+            <div class="icon">👨‍🏫</div>
+            <h3>I tuoi professori</h3>
+            <p>Visualizza l’elenco dei professori e le loro materie.</p>
+            <span class="badge">lista completa</span>
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

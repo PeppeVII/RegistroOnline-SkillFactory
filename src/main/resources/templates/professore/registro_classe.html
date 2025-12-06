@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Registro Classe</title>
+
+    <!-- Stili SOLO per questa pagina -->
+    <th:block layout:fragment="styles">
+        <style>
+            .registro-title {
+                text-align: center;
+                margin-top: 40px;
+                margin-bottom: 10px;
+            }
+
+            .registro-subtitle {
+                text-align: center;
+                font-size: 1rem;
+                margin-bottom: 30px;
+                color: #555;
+            }
+
+            .registro-wrapper {
+                max-width: 900px;
+                margin: 0 auto 40px auto;
+                padding: 20px;
+            }
+
+            .registro-card {
+                background: #ffffff;
+                border-radius: 18px;
+                padding: 22px 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            }
+
+            .registro-card h2 {
+                font-size: 1.3rem;
+                margin-bottom: 6px;
+            }
+
+            .registro-card p {
+                margin-bottom: 14px;
+                color: #555;
+            }
+
+            table.registro-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 10px;
+            }
+
+            table.registro-table th,
+            table.registro-table td {
+                padding: 10px 12px;
+                border-bottom: 1px solid #eee;
+                text-align: left;
+            }
+
+            table.registro-table th {
+                background: #f7f7ff;
+                font-weight: 700;
+                font-size: 0.95rem;
+            }
+
+            table.registro-table td {
+                font-size: 0.95rem;
+            }
+
+            table.registro-table tr:hover td {
+                background-color: #f9fbff;
+            }
+
+            .presenza-checkbox {
+                width: 20px;
+                height: 20px;
+                cursor: pointer;
+            }
+
+            .btn-register {
+                margin-top: 18px;
+                display: block;
+                width: 100%;
+                padding: 14px;
+                background: #0066ff;
+                color: white !important;
+                font-weight: 700;
+                font-size: 1.05rem;
+                border-radius: 12px;
+                text-decoration: none;
+                text-align: center;
+                border: none;
+                cursor: pointer;
+                transition: 0.2s ease-in-out;
+            }
+
+            .btn-register:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(0, 102, 255, 0.35);
+            }
+
+            .btn-back {
+                margin-top: 18px;
+                width: 100%;
+                padding: 12px;
+                background: #888;
+                color: white;
+                border-radius: 10px;
+                text-align: center;
+                text-decoration: none;
+                display: inline-block;
+                font-size: 0.95rem;
+                transition: 0.2s ease-in-out;
+            }
+
+            .btn-back:hover {
+                background: #666;
+            }
+
+            .pagination {
+                margin-top: 18px;
+                display: flex;
+                justify-content: center;
+                gap: 16px;
+                font-size: 0.95rem;
+            }
+
+            .pagination a {
+                text-decoration: none;
+                padding: 6px 12px;
+                border-radius: 999px;
+                border: 1px solid #d0d5ff;
+                background: #f5f6ff;
+                color: #1b3a8a;
+                transition: 0.2s ease-in-out;
+            }
+
+            .pagination a:hover {
+                background: #e0e5ff;
+            }
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <h1 class="registro-title">
+        Registro Classe <span th:text="${registro.classe}"></span>
+    </h1>
+
+    <p class="registro-subtitle">
+        Presenze del <strong th:text="${dataOggi}"></strong>
+    </p>
+
+    <div class="registro-wrapper">
+
+        <div class="registro-card">
+            <h2>Lista studenti</h2>
+            <p>Segna le presenze della classe. Ogni pagina mostra 5 studenti.</p>
+
+            <!-- FORM SALVATAGGIO PRESENZE -->
+            <form method="post"
+                  th:action="@{'/professore/registro/' + ${registro.classe}}">
+                <!-- pagina corrente per il POST -->
+                <input type="hidden" name="page" th:value="${paginaCorrente}" />
+
+                <table class="registro-table">
+                    <thead>
+                    <tr>
+                        <th>Studente</th>
+                        <th>Matricola</th>
+                        <th>Presente</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="studente : ${studentiPage.content}">
+                        <td th:text="${studente.nome} + ' ' + ${studente.cognome}"></td>
+                        <td th:text="${studente.matricola}"></td>
+
+                        <td>
+                            <input type="checkbox"
+                                   class="presenza-checkbox"
+                                   th:name="${'presente_' + studente.matricola}"
+                                   th:checked="${presenzeMap[studente.matricola]} == true" />
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <button type="submit" class="btn-register">
+                    Salva presenze
+                </button>
+            </form>
+
+            <!-- PAGINAZIONE -->
+           <div class="pagination">
+
+	    <a th:if="${paginaCorrente > 0}"
+	       th:href="@{/professore/registro/{classe}(classe=${registro.classe}, page=${paginaCorrente - 1})}">
+	        ⬅️ Precedente
+	    </a>
+	
+	    <a th:if="${paginaCorrente < totalePagine - 1}"
+	       th:href="@{/professore/registro/{classe}(classe=${registro.classe}, page=${paginaCorrente + 1})}">
+	        Successiva ➡️
+	    </a>
+
+	</div>
+	<!-- TORNA ALLA DASHBOARD -->
+	<div style="text-align: center; margin-top: 25px;">
+    <a href="/professore/home" class="btn-back">
+        ⬅ Torna alla Dashboard
+    </a>
+	</div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

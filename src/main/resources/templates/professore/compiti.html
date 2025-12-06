@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Gestione Compiti</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+            .compiti-container {
+                max-width: 900px;
+                margin: 40px auto;
+            }
+
+            .compito-card {
+                background: #fff;
+                padding: 20px;
+                margin-bottom: 15px;
+                border-radius: 16px;
+                box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            }
+
+            .btn {
+                padding: 8px 14px;
+                border-radius: 10px;
+                text-decoration: none;
+                color: white;
+                font-weight: 600;
+            }
+
+            .btn-primary { background: #0066ff; }
+            .btn-edit { background: #ffaa00; }
+            .btn-delete { background: #e63946; }
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="compiti-container">
+
+        <h1 style="text-align:center; margin-bottom:20px;">Gestione Compiti</h1>
+
+        <a href="/professore/compiti/nuovo" class="btn btn-primary">➕ Nuovo Compito</a>
+
+        <br><br>
+
+        <div th:each="c : ${compiti}" class="compito-card">
+
+            <h3 th:text="${c.descrizione}"></h3>
+
+            <p>
+                Classe: <b th:text="${c.registro.classe}"></b><br>
+                Data consegna: <b th:text="${c.dataConsegna}"></b><br>
+                Professore: <b th:text="${c.professore.nome}"></b>
+            </p>
+
+            <a th:href="@{'/professore/compiti/modifica/' + ${c.id}}"
+               class="btn btn-edit">✏️ Modifica</a>
+
+            <a th:href="@{'/professore/compiti/cancella/' + ${c.id}}"
+               class="btn btn-delete">🗑 Cancella</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
+
+
+

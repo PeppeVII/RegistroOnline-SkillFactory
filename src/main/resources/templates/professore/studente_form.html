@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Gestione Studente</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+            .form-container {
+                max-width: 600px;
+                margin: 40px auto;
+                background: #fff;
+                padding: 25px;
+                border-radius: 18px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+            h1 { text-align: center; margin-bottom: 20px; }
+
+            label { font-weight: 600; margin-top: 10px; display: block; }
+
+            input, select {
+                width: 100%;
+                padding: 10px;
+                margin-top: 5px;
+                border: 1px solid #ccc;
+                border-radius: 10px;
+            }
+
+            .btn-save {
+                width: 100%;
+                background: #0066ff;
+                color: white;
+                padding: 12px;
+                margin-top: 20px;
+                border: none;
+                border-radius: 12px;
+                cursor: pointer;
+                font-weight: 600;
+            }
+            .btn-back {
+                width: 100%;
+                display: block;
+                background: #777;
+                color: white;
+                padding: 10px;
+                text-align: center;
+                margin-top: 15px;
+                border-radius: 12px;
+                text-decoration: none;
+            }
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="form-container">
+
+        <h1 th:text="${studente.matricola == null} ? 'Aggiungi Nuovo Studente' : 'Modifica Studente'"></h1>
+
+        <!-- FORM CREAZIONE -->
+        <form th:if="${studente.matricola == null}"
+      th:action="@{/professore/gestione-studenti/nuovo}"
+      method="post"
+      th:object="${studente}">
+
+            <label>Nome:</label>
+            <input type="text" th:field="*{nome}" required>
+
+            <label>Cognome:</label>
+            <input type="text" th:field="*{cognome}" required>
+
+            <label>Classe / Registro:</label>
+            <select name="registroId" required>
+    			<option value="">-- Seleziona Registro --</option>
+
+    			<option th:each="reg : ${registri}"
+            			th:value="${reg.classe}"
+            			th:text="${reg.classe}">
+    			</option>
+			</select>
+
+            <button class="btn-save" type="submit">Salva Studente</button>
+        </form>
+
+        <!-- FORM MODIFICA -->
+       <form th:if="${studente.matricola != null}"
+      th:action="@{'/professore/gestione-studenti/modifica/' + ${studente.matricola}}"
+      method="post"
+      th:object="${studente}">
+
+            <label>Nome:</label>
+            <input type="text" th:field="*{nome}" required>
+
+            <label>Cognome:</label>
+            <input type="text" th:field="*{cognome}" required>
+
+            <label>Classe / Registro:</label>
+            <select name="registroId" required>
+    			<option value="">-- Seleziona Registro --</option>
+    			<option th:each="reg : ${registri}"
+            	th:value="${reg.classe}"     
+            	th:text="${reg.classe}"
+           	 	th:selected="${studente.registro != null and studente.registro.classe == reg.classe}">
+    			</option>
+			</select>
+            
+
+            <button class="btn-save" type="submit">Salva Modifiche</button>
+        </form>
+
+        <a href="/professore/gestione-studenti" class="btn-back">⬅ Torna alla Gestione Studenti</a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

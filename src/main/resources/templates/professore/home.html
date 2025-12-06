@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Dashboard Professore</title>
+
+    <!-- CSS SOLO PER QUESTA PAGINA -->
+    <th:block layout:fragment="styles">
+        <style>
+            /* Riduzione spazio header SOLO su questa pagina */
+            .section-head {
+                padding-top: 40px !important;
+                padding-bottom: 20px !important;
+                min-height: auto !important;
+            }
+
+            /* Riga di 5 card */
+            .prof-card-row {
+                max-width: 1200px;
+                margin: 20px auto 40px auto;
+                padding: 10px;
+
+                display: flex;
+                justify-content: space-between;
+                gap: 20px;
+            }
+
+            .prof-card {
+                flex: 1;
+                background: #ffffff;
+                border-radius: 16px;
+                padding: 18px;
+                text-decoration: none;
+                color: #000;
+                box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+                transition: 0.25s ease;
+            }
+
+            .prof-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 8px 26px rgba(0,0,0,0.12);
+            }
+
+            .prof-card .icon {
+                font-size: 2rem;
+                margin-bottom: 8px;
+            }
+
+            .prof-card h3 {
+                font-size: 1.1rem;
+                font-weight: 700;
+                margin-bottom: 6px;
+            }
+
+            .prof-card p {
+                font-size: 0.9rem;
+                color: #444;
+            }
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="section-head">
+        <h1>Benvenuto, <span th:text="${professore.nome}">Professore</span>!</h1>
+        <p>Gestisci compiti, voti, note e il registro della tua classe.</p>
+    </div>
+
+    <div class="prof-card-row">
+
+        <a href="/professore/compiti" class="prof-card">
+            <div class="icon">📝</div>
+            <h3>Gestione Compiti</h3>
+            <p>Crea e modifica i compiti assegnati.</p>
+        </a>
+
+        <a href="/professore/gestione-studenti" class="prof-card">
+            <div class="icon">👨‍🎓</div>
+            <h3>Gestione Studenti</h3>
+            <p>Visualizza o aggiungi studenti.</p>
+        </a>
+
+        <a href="/professore/voti/studenti" class="prof-card">
+            <div class="icon">⭐</div>
+            <h3>Inserisci Voti</h3>
+            <p>Aggiungi voti ai tuoi studenti.</p>
+        </a>
+
+        <a href="/professore/studenti" class="prof-card">
+            <div class="icon">⚠️</div>
+            <h3>Note Disciplinari</h3>
+            <p>Gestisci o aggiungi note.</p>
+        </a>
+
+        <!-- CARD REGISTRO — MOSTRA IL PRIMO REGISTRO DEL PROFESSORE -->
+        <a th:if="${registri != null and !registri.isEmpty()}"
+           th:href="@{'/professore/registro/' + ${registri[0].classe}}"
+           class="prof-card">
+            <div class="icon">📚</div>
+            <h3>Registro Classe</h3>
+            <p th:text="'Classe: ' + ${registri[0].classe}"></p>
+        </a>
+
+        <!-- SE NON HA REGISTRI MOSTRA AVVISO -->
+        <div th:if="${registri == null or registri.isEmpty()}" class="prof-card" style="opacity: 0.6;">
+            <div class="icon">📚</div>
+            <h3>Nessun Registro</h3>
+            <p>Non sei assegnato a nessuna classe.</p>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
+
+
+

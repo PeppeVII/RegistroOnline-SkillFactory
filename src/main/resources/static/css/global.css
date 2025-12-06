@@ -1,0 +1,43 @@
+/* Reset e base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* BODY */
+body {
+    font-family: "proxima-nova", sans-serif; 
+    overflow-x: hidden;
+    background-color: #FFFFFF;
+
+    background-image: url("https://cdn.prod.website-files.com/637e46ff6c683476b4d8faf5/65d4c34bdf139619d0f13b69_skill_factory_texture_home.svg");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 1500px auto;
+}
+
+/* Wrapper generale */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Qualsiasi elemento che sostituisce il "main" deve crescere */
+.page-wrapper > *:not(header):not(footer) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* il main si espande e spinge giù il footer */
+main {
+    flex: 1;
+}
+
+

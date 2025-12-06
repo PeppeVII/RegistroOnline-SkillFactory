@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$CONTENT_TITLE - RegistroOnline">RegistroOnline</title>
+
+    <link rel="shortcut icon" href="/assets/favicon.png" type="image/x-icon">
+
+    <!-- Font -->
+    <link rel="stylesheet" href="https://use.typekit.net/kte8acs.css">
+
+    <!-- CSS comuni -->
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/body.css">
+    <link rel="stylesheet" href="/css/footer.css">
+
+    <th:block layout:fragment="styles"></th:block>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <header layout:fragment="header">
+        <img src="/assets/SkillFactoryLogoLungo.png" alt="Logo" class="logo-header">
+        <h1 class="project-title">RegistroOnline</h1>
+    </header>
+
+    <main layout:fragment="content">
+        <!-- Default -->
+        <p>CONTENUTO NON DEFINITO</p>
+    </main>
+
+    <footer layout:fragment="footer">
+        <p>© 2025 Skill Factory S.R.L. Partita IVA n. 04956010658 | Sede operativa: Via G. Porzio Isola E2 - 80143 Napoli NA</p>
+        <p> © Giuseppe D'Ambrosio </p>
+    </footer>
+</div>
+
+</body>
+</html>
+

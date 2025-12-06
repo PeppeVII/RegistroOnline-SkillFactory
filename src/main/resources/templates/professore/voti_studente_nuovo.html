@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Nuovo Voto</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+
+            .form-container {
+                max-width: 600px;
+                margin: 40px auto;
+                padding: 25px;
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            }
+
+            input, select {
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 20px;
+                border-radius: 10px;
+                border: 1px solid #ccc;
+            }
+
+            .btn-save {
+                width: 100%;
+                background: #0066ff;
+                border: none;
+                color: white;
+                padding: 12px;
+                border-radius: 12px;
+                font-size: 1rem;
+                cursor: pointer;
+            }
+
+            .btn-back {
+                margin-top: 20px;
+                display: block;
+                background: #777;
+                color: white;
+                padding: 12px;
+                border-radius: 12px;
+                text-align: center;
+                text-decoration: none;
+            }
+
+        </style>
+    </th:block>
+
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="form-container">
+
+        <h2 style="text-align:center; margin-bottom:20px;">
+            Inserisci nuovo voto per
+            <span th:text="${studente.nome} + ' ' + ${studente.cognome}"></span>
+        </h2>
+
+        <form method="post"
+              th:action="@{'/professore/studenti/' + ${studente.matricola} + '/voti/nuovo'}">
+
+            <!-- Professore -->
+            <input type="hidden" name="professoreId"
+                   th:value="${professore.id}"/>
+
+            <!-- Valore voto -->
+            <label>Voto (1 - 10):</label>
+            <input type="number" name="valore" min="1" max="10" required>
+
+            <button type="submit" class="btn-save">Salva Voto</button>
+
+        </form>
+
+        <a th:href="@{'/professore/voti/studenti/' + ${studente.matricola} + '/voti'}"
+           class="btn-back">
+            ⬅ Torna ai Voti
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

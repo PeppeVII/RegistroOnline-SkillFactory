@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Nuova Nota Studente</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+
+            .form-container {
+                max-width: 700px;
+                margin: 40px auto;
+                background: #fff;
+                padding: 25px;
+                border-radius: 20px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            }
+
+            textarea {
+                width: 100%;
+                padding: 10px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                margin-bottom: 15px;
+            }
+
+            .btn-save {
+                background: #0066ff;
+                color: #fff;
+                padding: 12px;
+                border-radius: 10px;
+                text-decoration: none;
+                display: block;
+                text-align: center;
+                font-weight: bold;
+                border: none;
+                width: 100%;
+                cursor: pointer;
+                margin-top: 10px;
+            }
+
+            .btn-back {
+                margin-top: 12px;
+                background: #777;
+                color: #fff;
+                padding: 12px;
+                border-radius: 10px;
+                text-decoration: none;
+                display: block;
+                text-align: center;
+            }
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="form-container">
+
+        <h1 style="text-align:center; margin-bottom:20px;">
+            Aggiungi Nota per
+            <span th:text="${studente.nome} + ' ' + ${studente.cognome}"></span>
+        </h1>
+
+        <form method="post"
+              th:action="@{'/professore/studenti/' + ${studente.matricola} + '/note/nuova'}">
+
+            <!-- Professore ID da inviare al controller -->
+            <input type="hidden" name="professoreId" th:value="${professore.id}" />
+
+
+            <label>Contenuto della nota:</label>
+            <textarea name="contenuto" rows="5" required></textarea>
+
+            <button type="submit" class="btn-save">Salva Nota</button>
+        </form>
+
+        <a th:href="@{'/professore/studenti/' + ${studente.matricola} + '/note'}"
+           class="btn-back">⬅ Torna alle Note</a>
+
+    </div>
+
+</section>
+
+</body>
+</html>
+

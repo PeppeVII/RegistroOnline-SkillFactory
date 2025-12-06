@@ -1,0 +1,60 @@
+/* Hero */
+.hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+    flex:1;
+    padding: 50px 20px;
+}
+
+.section-head {
+    width:100%;
+    padding-top: 120px;
+    padding-bottom: 60px;
+    min-height: 50vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+
+    background: transparent;
+}
+
+.section-head h1, .section-head h3 {
+    color: #000;
+}
+
+/* BOTTONI GRANDI BLU */
+.button-container {
+    margin-top: 40px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.big-button {
+    background-color: #0066FF;
+    color: white;
+    padding: 18px 40px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.25s ease-in-out;
+    box-shadow: 0 6px 16px rgba(0, 102, 255, 0.3);
+}
+
+.big-button:hover {
+    background-color: #0053d6;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 22px rgba(0, 102, 255, 0.45);
+}
+
+.big-button:active {
+    transform: scale(0.97);
+}
+

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Voti Studente</title>
+
+    <th:block layout:fragment="styles">
+        <style>
+
+            .voti-container {
+                max-width: 900px;
+                margin: 40px auto;
+            }
+
+            .voto-card {
+                background: #fff;
+                padding: 18px;
+                border-radius: 14px;
+                box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+                margin-bottom: 15px;
+            }
+
+            .voto-card h3 {
+                margin: 0 0 6px 0;
+                font-size: 1.2rem;
+            }
+
+            .badge-voto {
+                display: inline-block;
+                padding: 6px 12px;
+                border-radius: 10px;
+                background: #0066ff;
+                color: white;
+                font-weight: bold;
+                margin-bottom: 10px;
+                font-size: 1.1rem;
+            }
+
+            .btn-primary {
+                background: #0066ff;
+                color: white;
+                padding: 10px 15px;
+                border-radius: 12px;
+                text-decoration: none;
+                cursor: pointer;
+                font-weight: 600;
+            }
+
+            .btn-back {
+                background: #777;
+                padding: 10px 15px;
+                border-radius: 12px;
+                color: white;
+                text-decoration: none;
+                display: inline-block;
+                margin-top: 20px;
+            }
+
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="voti-container">
+
+        <h1 style="text-align:center;">I tuoi Voti</h1>
+
+        <!-- Barra ricerca -->
+        <form method="get" th:action="@{'/studente/' + ${studente.matricola} + '/voti'}"
+              style="display:flex; gap:10px; margin:20px 0;">
+            <input type="text" name="ricerca" th:value="${ricerca}"
+                   placeholder="Cerca per materia..."
+                   style="flex:1; padding:10px; border-radius:8px; border:1px solid #ccc;">
+            <button class="btn-primary" type="submit">Cerca</button>
+        </form>
+
+        <!-- Lista voti -->
+        <div th:each="v : ${voti}" class="voto-card">
+
+            <!-- Voto numerico -->
+            <span class="badge-voto" th:text="${v.valore}">8</span>
+
+            <h3 th:text="${v.professore.materia}">Materia</h3>
+
+            <p>
+                <strong>Professore:</strong>
+                <span th:text="${v.professore.nome + ' ' + v.professore.cognome}"></span>
+            </p>
+
+            <p>
+                <strong>Data:</strong>
+                <span th:text="${v.data}"></span>
+            </p>
+
+        </div>
+
+        <!-- SE NON CI SONO VOTI -->
+        <p th:if="${voti.size() == 0}" style="text-align:center; color:#777; margin-top:20px;">
+            Nessun voto presente.
+        </p>
+
+        <!-- TORNA ALLA DASHBOARD -->
+        <a th:href="@{'/studente/' + ${studente.matricola} + '/home'}" class="btn-back">
+            ⬅ Torna alla Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>
